@@ -3,20 +3,25 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Public website and protected content-management API for TauTlou Group.
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: public
+    description: Public website content and enquiries
+  - name: admin
+    description: Protected content-management operations
+  - name: storage
+    description: File upload and media serving
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +29,1330 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /site-content:
+    get:
+      operationId: getSiteContent
+      tags: [public]
+      summary: Get editable website copy
+      responses:
+        "200":
+          description: Current website copy
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SiteContent"
+  /services:
+    get:
+      operationId: listServices
+      tags: [public]
+      summary: List public services
+      responses:
+        "200":
+          description: Published services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Service"
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [public]
+      summary: List public projects
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Published projects
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectsPage"
+  /vacancies:
+    get:
+      operationId: listVacancies
+      tags: [public]
+      summary: List current vacancy advertisements
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Vacancy advertisements
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VacanciesPage"
+  /gallery/images:
+    get:
+      operationId: listGalleryImages
+      tags: [public]
+      summary: List gallery photographs
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Paginated gallery photographs
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GalleryImagesPage"
+  /gallery/videos:
+    get:
+      operationId: listGalleryVideos
+      tags: [public]
+      summary: List gallery videos
+      responses:
+        "200":
+          description: Published videos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GalleryVideo"
+  /company-profile:
+    get:
+      operationId: getCompanyProfile
+      tags: [public]
+      summary: Get the company profile document
+      responses:
+        "200":
+          description: Current company profile document
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompanyProfile"
+  /enquiries:
+    post:
+      operationId: createEnquiry
+      tags: [public]
+      summary: Save a contact enquiry
+      description: Stores an enquiry and reports whether email delivery is configured.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EnquiryInput"
+      responses:
+        "201":
+          description: Enquiry saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnquiryCreated"
+        "400":
+          description: Invalid enquiry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: Too many submissions or duplicate submission
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /admin/dashboard:
+    get:
+      operationId: getAdminDashboard
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Get dashboard totals and recent enquiries
+      responses:
+        "200":
+          description: Dashboard overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminDashboard"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /admin/site-content:
+    get:
+      operationId: listAdminSiteContent
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: List editable website copy
+      responses:
+        "200":
+          description: Editable website copy
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SiteContent"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /admin/site-content/{key}:
+    put:
+      operationId: updateSiteContent
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Update a website copy entry
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SiteContentInput"
+      responses:
+        "200":
+          description: Updated copy entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteContent"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/services:
+    get:
+      operationId: listAdminServices
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: List all services for editing
+      responses:
+        "200":
+          description: Services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Service"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      operationId: createService
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Add a service
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceInput"
+      responses:
+        "201":
+          description: Service created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /admin/services/{id}:
+    patch:
+      operationId: updateService
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Edit a service
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceUpdate"
+      responses:
+        "200":
+          description: Updated service
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteService
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Remove a service
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "204":
+          description: Service removed
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/enquiries:
+    get:
+      operationId: listEnquiries
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: List and filter contact enquiries
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [unread, read]
+      responses:
+        "200":
+          description: Paginated enquiries
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnquiriesPage"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /admin/enquiries/{id}:
+    patch:
+      operationId: updateEnquiry
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Mark an enquiry as read or unread
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EnquiryStatusInput"
+      responses:
+        "200":
+          description: Updated enquiry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Enquiry"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteEnquiry
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Delete an enquiry
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "204":
+          description: Enquiry deleted
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/projects:
+    get:
+      operationId: listAdminProjects
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: List all projects for editing
+      responses:
+        "200":
+          description: Projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      operationId: createProject
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Add a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectInput"
+      responses:
+        "201":
+          description: Project created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /admin/projects/{id}:
+    patch:
+      operationId: updateProject
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Edit a project
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectUpdate"
+      responses:
+        "200":
+          description: Updated project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteProject
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Remove a project
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "204":
+          description: Project removed
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/vacancies:
+    get:
+      operationId: listAdminVacancies
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: List all vacancies for editing
+      responses:
+        "200":
+          description: Vacancies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Vacancy"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      operationId: createVacancy
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Add a vacancy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VacancyInput"
+      responses:
+        "201":
+          description: Vacancy created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vacancy"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /admin/vacancies/{id}:
+    patch:
+      operationId: updateVacancy
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Edit a vacancy
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VacancyUpdate"
+      responses:
+        "200":
+          description: Updated vacancy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vacancy"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteVacancy
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Remove a vacancy
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "204":
+          description: Vacancy removed
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/gallery/images:
+    get:
+      operationId: listAdminGalleryImages
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: List all gallery photographs
+      responses:
+        "200":
+          description: Gallery photographs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GalleryImage"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      operationId: createGalleryImage
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Add a gallery photograph
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GalleryImageInput"
+      responses:
+        "201":
+          description: Gallery photograph created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GalleryImage"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /admin/gallery/images/{id}:
+    delete:
+      operationId: deleteGalleryImage
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Remove a gallery photograph
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "204":
+          description: Photograph removed
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/gallery/videos:
+    get:
+      operationId: listAdminGalleryVideos
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: List all gallery videos
+      responses:
+        "200":
+          description: Gallery videos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GalleryVideo"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      operationId: createGalleryVideo
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Add a gallery video
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GalleryVideoInput"
+      responses:
+        "201":
+          description: Gallery video created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GalleryVideo"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /admin/gallery/videos/{id}:
+    patch:
+      operationId: updateGalleryVideo
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Edit a gallery video
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GalleryVideoUpdate"
+      responses:
+        "200":
+          description: Updated video
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GalleryVideo"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteGalleryVideo
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Remove a gallery video
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "204":
+          description: Video removed
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/company-profile:
+    put:
+      operationId: updateCompanyProfile
+      tags: [admin]
+      security:
+        - clerkSession: []
+      summary: Replace the company profile document reference
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompanyProfileInput"
+      responses:
+        "200":
+          description: Updated company profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompanyProfile"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /storage/uploads/request-url:
+    post:
+      operationId: requestUploadUrl
+      tags: [storage]
+      security:
+        - clerkSession: []
+      summary: Request a private upload URL for admin media
+      description: The file bytes are uploaded directly to object storage after this request.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadUrlRequest"
+      responses:
+        "200":
+          description: Upload URL created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadUrlResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "503":
+          description: File storage is not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
 components:
+  securitySchemes:
+    clerkSession:
+      type: apiKey
+      in: cookie
+      name: __session
+      description: Authenticated Clerk browser session.
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    Page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PageSize:
+      name: pageSize
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 30
+        default: 9
+  responses:
+    Unauthorized:
+      description: Sign in required
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    Forbidden:
+      description: Administrator access required
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    NotFound:
+      description: Record not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    PageInfo:
+      type: object
+      required: [page, pageSize, total, totalPages]
+      properties:
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+        totalPages:
+          type: integer
+    SiteContent:
+      type: object
+      required: [key, value, updatedAt]
+      properties:
+        key:
+          type: string
+        value:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+    SiteContentInput:
+      type: object
+      required: [value]
+      properties:
+        value:
+          type: string
+          maxLength: 10000
+    Service:
+      type: object
+      required: [id, title, description, imageUrl, sortOrder, isPublished]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        imageUrl:
+          type: [string, "null"]
+        sortOrder:
+          type: integer
+        isPublished:
+          type: boolean
+    ServiceInput:
+      type: object
+      required: [title, description]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 160
+        description:
+          type: string
+          minLength: 1
+          maxLength: 5000
+        imageUrl:
+          type: [string, "null"]
+        sortOrder:
+          type: integer
+        isPublished:
+          type: boolean
+    ServiceUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 160
+        description:
+          type: string
+          minLength: 1
+          maxLength: 5000
+        imageUrl:
+          type: [string, "null"]
+        sortOrder:
+          type: integer
+        isPublished:
+          type: boolean
+    Project:
+      type: object
+      required: [id, municipality, projectName, client, involvement, location, contactPerson, imageUrl, sortOrder, isPublished]
+      properties:
+        id:
+          type: integer
+        municipality:
+          type: string
+        projectName:
+          type: string
+        client:
+          type: string
+        involvement:
+          type: string
+        location:
+          type: string
+        contactPerson:
+          type: [string, "null"]
+        imageUrl:
+          type: [string, "null"]
+        sortOrder:
+          type: integer
+        isPublished:
+          type: boolean
+    ProjectInput:
+      type: object
+      required: [municipality, projectName, client, involvement, location]
+      properties:
+        municipality:
+          type: string
+          minLength: 1
+          maxLength: 200
+        projectName:
+          type: string
+          minLength: 1
+          maxLength: 500
+        client:
+          type: string
+          minLength: 1
+          maxLength: 200
+        involvement:
+          type: string
+          minLength: 1
+          maxLength: 200
+        location:
+          type: string
+          minLength: 1
+          maxLength: 200
+        contactPerson:
+          type: [string, "null"]
+          maxLength: 300
+        imageUrl:
+          type: [string, "null"]
+          format: uri
+        sortOrder:
+          type: integer
+          default: 0
+        isPublished:
+          type: boolean
+          default: true
+    ProjectUpdate:
+      type: object
+      properties:
+        municipality:
+          type: string
+          minLength: 1
+          maxLength: 200
+        projectName:
+          type: string
+          minLength: 1
+          maxLength: 500
+        client:
+          type: string
+          minLength: 1
+          maxLength: 200
+        involvement:
+          type: string
+          minLength: 1
+          maxLength: 200
+        location:
+          type: string
+          minLength: 1
+          maxLength: 200
+        contactPerson:
+          type: [string, "null"]
+          maxLength: 300
+        imageUrl:
+          type: [string, "null"]
+          format: uri
+        sortOrder:
+          type: integer
+        isPublished:
+          type: boolean
+    ProjectsPage:
+      type: object
+      required: [items, pageInfo]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Project"
+        pageInfo:
+          $ref: "#/components/schemas/PageInfo"
+    Vacancy:
+      type: object
+      required: [id, title, description, posterUrl, closingDate, isPublished, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: [string, "null"]
+        posterUrl:
+          type: [string, "null"]
+        closingDate:
+          type: [string, "null"]
+          format: date
+        isPublished:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+    VacancyInput:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: [string, "null"]
+          maxLength: 5000
+        posterUrl:
+          type: [string, "null"]
+          format: uri
+        closingDate:
+          type: [string, "null"]
+          format: date
+        isPublished:
+          type: boolean
+          default: true
+    VacancyUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: [string, "null"]
+          maxLength: 5000
+        posterUrl:
+          type: [string, "null"]
+          format: uri
+        closingDate:
+          type: [string, "null"]
+          format: date
+        isPublished:
+          type: boolean
+    VacanciesPage:
+      type: object
+      required: [items, pageInfo]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Vacancy"
+        pageInfo:
+          $ref: "#/components/schemas/PageInfo"
+    GalleryImage:
+      type: object
+      required: [id, title, altText, imageUrl, sortOrder, isPublished]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        altText:
+          type: string
+        imageUrl:
+          type: [string, "null"]
+        sortOrder:
+          type: integer
+        isPublished:
+          type: boolean
+    GalleryImageInput:
+      type: object
+      required: [title, altText]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        altText:
+          type: string
+          minLength: 1
+          maxLength: 300
+        imageUrl:
+          type: [string, "null"]
+        sortOrder:
+          type: integer
+          default: 0
+        isPublished:
+          type: boolean
+          default: true
+    GalleryImageUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        altText:
+          type: string
+          minLength: 1
+          maxLength: 300
+        imageUrl:
+          type: [string, "null"]
+        sortOrder:
+          type: integer
+        isPublished:
+          type: boolean
+    GalleryImagesPage:
+      type: object
+      required: [items, pageInfo]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/GalleryImage"
+        pageInfo:
+          $ref: "#/components/schemas/PageInfo"
+    GalleryVideo:
+      type: object
+      required: [id, title, description, videoUrl, thumbnailUrl, sortOrder, isPublished]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: [string, "null"]
+        videoUrl:
+          type: [string, "null"]
+        thumbnailUrl:
+          type: [string, "null"]
+        sortOrder:
+          type: integer
+        isPublished:
+          type: boolean
+    GalleryVideoInput:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: [string, "null"]
+          maxLength: 2000
+        videoUrl:
+          type: [string, "null"]
+          format: uri
+        thumbnailUrl:
+          type: [string, "null"]
+          format: uri
+        sortOrder:
+          type: integer
+          default: 0
+        isPublished:
+          type: boolean
+          default: true
+    GalleryVideoUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: [string, "null"]
+          maxLength: 2000
+        videoUrl:
+          type: [string, "null"]
+          format: uri
+        thumbnailUrl:
+          type: [string, "null"]
+          format: uri
+        sortOrder:
+          type: integer
+        isPublished:
+          type: boolean
+    CompanyProfile:
+      type: object
+      required: [documentUrl, fileName, updatedAt]
+      properties:
+        documentUrl:
+          type: [string, "null"]
+        fileName:
+          type: [string, "null"]
+        updatedAt:
+          type: [string, "null"]
+          format: date-time
+    CompanyProfileInput:
+      type: object
+      required: [documentUrl, fileName]
+      properties:
+        documentUrl:
+          type: [string, "null"]
+          format: uri
+        fileName:
+          type: [string, "null"]
+          maxLength: 255
+    EnquiryInput:
+      type: object
+      required: [fullName, contactNumber, email, subject, message, idempotencyKey]
+      properties:
+        fullName:
+          type: string
+          minLength: 2
+          maxLength: 160
+        contactNumber:
+          type: string
+          minLength: 7
+          maxLength: 40
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        subject:
+          type: string
+          minLength: 2
+          maxLength: 200
+        message:
+          type: string
+          minLength: 10
+          maxLength: 10000
+        idempotencyKey:
+          type: string
+          minLength: 16
+          maxLength: 100
+        website:
+          type: string
+          maxLength: 0
+          description: Honeypot field; must remain empty.
+    EnquiryCreated:
+      type: object
+      required: [id, status, emailNotificationConfigured]
+      properties:
+        id:
+          type: integer
+        status:
+          type: string
+          enum: [stored]
+        emailNotificationConfigured:
+          type: boolean
+    Enquiry:
+      type: object
+      required: [id, fullName, contactNumber, email, subject, message, status, createdAt]
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        contactNumber:
+          type: string
+        email:
+          type: string
+          format: email
+        subject:
+          type: string
+        message:
+          type: string
+        status:
+          type: string
+          enum: [unread, read]
+        createdAt:
+          type: string
+          format: date-time
+    EnquiryStatusInput:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [unread, read]
+    EnquiriesPage:
+      type: object
+      required: [items, pageInfo]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Enquiry"
+        pageInfo:
+          $ref: "#/components/schemas/PageInfo"
+    AdminDashboard:
+      type: object
+      required: [totalEnquiries, unreadEnquiries, totalProjects, totalGalleryImages, totalVacancies, recentEnquiries]
+      properties:
+        totalEnquiries:
+          type: integer
+        unreadEnquiries:
+          type: integer
+        totalProjects:
+          type: integer
+        totalGalleryImages:
+          type: integer
+        totalVacancies:
+          type: integer
+        recentEnquiries:
+          type: array
+          items:
+            $ref: "#/components/schemas/Enquiry"
+    UploadUrlRequest:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        size:
+          type: integer
+          minimum: 1
+          maximum: 25000000
+        contentType:
+          type: string
+          enum: [image/jpeg, image/png, image/webp, application/pdf, video/mp4]
+    UploadUrlResponse:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL:
+          type: string
+          format: uri
+        objectPath:
+          type: string
+        metadata:
+          $ref: "#/components/schemas/UploadUrlRequest"
 
