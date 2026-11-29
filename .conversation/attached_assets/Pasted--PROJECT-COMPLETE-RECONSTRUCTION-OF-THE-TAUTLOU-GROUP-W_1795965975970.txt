@@ -1,0 +1,879 @@
+# PROJECT: COMPLETE RECONSTRUCTION OF THE TAUTLOU GROUP WEBSITE
+
+## 1. PROJECT OVERVIEW
+
+I want you to completely reconstruct an existing corporate website from the ground up.
+
+Original website:
+https://tautlou.co.za/
+
+Company:
+TauTlou Group (Pty) Ltd
+
+This is an authorised website recovery project. The company management has lost access to the original website source code and has requested that I recreate the website, including its frontend, backend functionality, pages, components, assets and interactive features.
+
+Your responsibility is to analyse the existing website and recreate it as accurately as technically possible.
+
+IMPORTANT:
+
+This is NOT a website redesign.
+
+This is NOT an opportunity to introduce a completely different visual identity.
+
+The objective is to reproduce the existing website, preserving its original appearance, branding, content structure, functionality and user experience.
+
+The reconstructed website must look and behave as close to the original as possible.
+
+Do not start building until you have thoroughly inspected the original website.
+
+---
+
+# 2. WEBSITE INSPECTION AND REVERSE ENGINEERING
+
+Before writing code, conduct a comprehensive inspection of:
+
+https://tautlou.co.za/
+
+Inspect every accessible page, including all navigation links, footer links, images, buttons, forms, galleries and interactive elements.
+
+Inspect the website on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Mobile phones.
+
+Record the following:
+
+1. Website layout and structure.
+2. Header and navigation design.
+3. Logo positioning and dimensions.
+4. Colours and typography.
+5. Background images.
+6. Hero sections.
+7. Image dimensions and positioning.
+8. Section spacing and alignment.
+9. Buttons and hover effects.
+10. Animations and transitions.
+11. Footer design.
+12. Navigation behaviour.
+13. Contact form functionality.
+14. Gallery functionality.
+15. Video embeds.
+16. Company profile integration.
+17. Project listings.
+18. Careers and vacancy listings.
+19. Pagination functionality.
+20. External links and social media integrations.
+
+Create a website reconstruction checklist and use it throughout development.
+
+Do not assume that recreating the homepage is sufficient.
+
+Every accessible page must be reconstructed.
+
+---
+
+# 3. COMPLETE WEBSITE PAGES
+
+The website must contain the following pages.
+
+## PAGE 1: HOMEPAGE
+
+Reconstruct the existing homepage.
+
+Include:
+
+- Original company logo.
+- Contact phone number.
+- Company email address.
+- Main navigation menu.
+- Hero banner and background imagery.
+- Original company tagline:
+  "Engineered and Refined Services, When You Need It Most."
+- Welcome to the TauTlou Group introduction.
+- Company overview.
+- Why Choose Us section.
+- Communication.
+- Expertise.
+- Commitment.
+- Relevant company images.
+- Find Out How We Can Be of Assistance section.
+- Services introduction.
+- Reach Out Now section.
+- Contact buttons.
+- Social media links.
+- Original footer.
+
+Ensure that all homepage buttons navigate to their correct destinations.
+
+The homepage must reproduce the original visual hierarchy, image placement, spacing and overall appearance.
+
+## PAGE 2: ABOUT US
+
+URL:
+/about/
+
+Recreate the original About Us page.
+
+Include:
+
+- About TauTlou Group.
+- Company history.
+- Company establishment in 2015.
+- Company registration information.
+- B-BBEE information.
+- Company ownership information.
+- Company vision.
+- Company mission.
+- Company values.
+- Commitment.
+- Customer-centricity.
+- Integrity.
+- Innovation.
+- Quality.
+- Safety.
+- Safety pledge.
+- Empowerment.
+- Quality pledge.
+- Company registration details.
+- Relevant company images.
+- Navigation buttons to Management and Services.
+
+Preserve the original content and structure.
+
+## PAGE 3: MANAGEMENT
+
+URL:
+/management/
+
+Recreate the management page.
+
+Include individual management profiles.
+
+Profile 1:
+Gillian Machethe
+Position: Director.
+
+Include her existing biography, professional background, qualifications, experience and management responsibilities.
+
+Profile 2:
+Timothy Machethe
+Position: Director.
+
+Include his existing biography, professional qualifications, civil engineering background, ECSA registration information, experience and management responsibilities.
+
+Include:
+
+- Management photographs.
+- Professional descriptions.
+- Key personnel section.
+- Personnel photographs.
+- Relevant company information.
+- Navigation to the Services page.
+
+Ensure the profile photographs are displayed in the correct positions and proportions.
+
+## PAGE 4: SERVICES
+
+URL:
+/services/
+
+Recreate the existing services page.
+
+The page must include the following six services:
+
+1. Expert Road Construction.
+2. Reliable Road Maintenance.
+3. Precision Road Marking.
+4. Specialized Sandblasting.
+5. Efficient Traffic Accommodation.
+6. Innovative Concrete and Steel Structures.
+
+Each service must have:
+
+- Its original heading.
+- Its original description.
+- Relevant photographs.
+- Consistent image positioning.
+- Proper spacing and typography.
+
+Include the introductory section explaining the company's services.
+
+At the bottom, include:
+
+"Interested in our services?"
+
+Include the original contact call-to-action and a working Contact Us button.
+
+## PAGE 5: CAREERS
+
+URL:
+/careers/
+
+Recreate the original Careers page.
+
+Include:
+
+- Careers introduction.
+- Company employment philosophy.
+- Employee development information.
+- Advertised Vacancies section.
+- Vacancy advertisement images.
+- Vacancy pagination.
+- Previous and next navigation.
+- Page numbers.
+- Relevant company photographs.
+- Link to Our Projects.
+
+IMPORTANT FUNCTIONALITY:
+
+The vacancy pagination must work.
+
+Users must be able to navigate between vacancy advertisement pages.
+
+Images must open correctly and display without distortion.
+
+If vacancy advertisements are updated, the website should be capable of displaying the new advertisements without requiring a complete website rebuild.
+
+Create a simple content-management capability for managing vacancies.
+
+## PAGE 6: OUR WORK / PROJECTS
+
+URL:
+/our-work/
+
+Recreate the existing projects page.
+
+Include the original project information and project listings.
+
+The projects must include:
+
+- Dihlabeng Local Municipality projects.
+- Fezile Dabi District Municipality projects.
+- Mafube Local Municipality projects.
+
+Preserve the available information for each project:
+
+- Project name.
+- Client.
+- Involvement date.
+- Location.
+- Contact person.
+- Relevant project photographs.
+
+Display projects in the same general layout and structure as the original website.
+
+Where appropriate, create reusable project cards.
+
+Provide a content-management capability that allows authorised administrators to add, edit and remove project entries.
+
+## PAGE 7: OUR GALLERY
+
+URL:
+/our-gallery/
+
+This page is particularly important.
+
+Reconstruct the existing media gallery.
+
+It must contain three main sections:
+
+### A. Company Profile
+
+Recreate the embedded company profile viewer.
+
+The original website displays an embedded company profile using an online FlipHTML5 viewer.
+
+Implement an embedded document viewer that supports:
+
+- Page navigation.
+- Next and previous page controls.
+- Zooming.
+- Full-screen viewing.
+- Responsive display.
+
+If the original embedded publication is accessible and the company has permission to reuse it, preserve the original publication.
+
+Otherwise, create a compatible PDF viewer and allow the company profile PDF to be uploaded by an administrator.
+
+### B. Picture Gallery
+
+Recreate the original picture gallery.
+
+Include:
+
+- Image grid.
+- Original photographs.
+- Image pagination.
+- Previous and next buttons.
+- Page numbers.
+- Image enlargement.
+- Lightbox functionality.
+- Responsive image layouts.
+
+Users must be able to click an image to view it in a larger format.
+
+Allow administrators to upload, replace and remove gallery photographs.
+
+### C. Video Gallery
+
+Recreate the existing video gallery.
+
+Preserve the original embedded videos wherever accessible and authorised.
+
+Include:
+
+- Responsive video players.
+- Video thumbnails where available.
+- Play and pause functionality.
+- Multiple video entries.
+- Proper spacing and positioning.
+
+Videos must work on desktop and mobile devices.
+
+## PAGE 8: CONTACT US
+
+URL:
+/contact/
+
+Recreate the existing Contact Us page.
+
+Include:
+
+- Ready to Get Started section.
+- Original contact introduction.
+- Phone numbers.
+- Email address.
+- Head office address.
+- Contact form.
+- Relevant company photographs.
+
+Contact information:
+
+Telephone:
++27 76 130 3939
++27 76 394 1028
+
+Email:
+info@tautlou.co.za
+
+Address:
+25 La Bella Complex,
+Witkoppie Crescent Street,
+Vaalpark,
+Sasolburg,
+1947.
+
+### CONTACT FORM FUNCTIONALITY
+
+Recreate the original contact form.
+
+Include:
+
+- Full name.
+- Contact number.
+- Email address.
+- Subject.
+- Message.
+- Submit button.
+
+Functional requirements:
+
+1. Validate all required fields.
+2. Validate email addresses.
+3. Validate telephone numbers.
+4. Display appropriate validation messages.
+5. Display a success message after submission.
+6. Display an error message if submission fails.
+7. Send enquiries to the company's designated email address.
+8. Protect the form against spam.
+9. Store enquiries in the database.
+10. Prevent duplicate submissions.
+
+Use secure backend processing.
+
+Do not create a form that simply displays a success message without actually submitting or storing the enquiry.
+
+---
+
+# 4. DESIGN AND VISUAL RECONSTRUCTION
+
+The visual appearance must closely match the original website.
+
+Do not introduce a new design system.
+
+Study the original website and reproduce:
+
+- Original colour palette.
+- Header dimensions.
+- Navigation positioning.
+- Typography.
+- Font sizes.
+- Font weights.
+- Button designs.
+- Image dimensions.
+- Image positioning.
+- Backgrounds.
+- Section spacing.
+- Content widths.
+- Footer layout.
+- Hover effects.
+- Responsive behaviour.
+
+Use the original website as the primary visual reference.
+
+Avoid unnecessary animations, gradients, decorative elements or redesigns that are not present in the original.
+
+Do not replace original photographs with random stock images if the original photographs are accessible.
+
+If an original image cannot be recovered, use an appropriate temporary replacement and clearly document which asset is missing.
+
+Do not invent company photographs, management photographs, certifications or project evidence.
+
+---
+
+# 5. BACKEND AND DATABASE FUNCTIONALITY
+
+Build a complete and maintainable backend.
+
+The website must not be a collection of static HTML pages.
+
+Implement a database to support dynamic content.
+
+Recommended technology:
+
+Frontend:
+React + TypeScript.
+
+Styling:
+Tailwind CSS or the styling approach best suited to reproducing the original website.
+
+Backend:
+Node.js + Express + TypeScript.
+
+Database:
+PostgreSQL.
+
+ORM:
+Prisma.
+
+Image storage:
+A suitable cloud-based image storage service.
+
+Email:
+Resend or another reliable transactional email service.
+
+Use a clean and organised project structure.
+
+Create database models for:
+
+- Administrators.
+- Contact enquiries.
+- Projects.
+- Services.
+- Gallery images.
+- Gallery videos.
+- Vacancies.
+- Company profile documents.
+- Website content.
+
+All dynamic content should be retrieved from the backend.
+
+Implement secure API endpoints.
+
+Use proper error handling and input validation.
+
+Never expose API keys, database credentials or email service credentials in frontend code.
+
+---
+
+# 6. ADMIN DASHBOARD
+
+Create a secure administrative dashboard.
+
+The dashboard should allow authorised company administrators to manage website content without editing source code.
+
+Include the following sections:
+
+### Dashboard Overview
+- Total enquiries.
+- Total projects.
+- Total gallery images.
+- Total vacancies.
+- Recent enquiries.
+
+### Project Management
+- Add projects.
+- Edit projects.
+- Delete projects.
+- Upload project photographs.
+- Update project descriptions.
+
+### Gallery Management
+- Upload photographs.
+- Delete photographs.
+- Replace photographs.
+- Organise gallery images.
+- Add videos.
+- Edit video information.
+- Remove videos.
+
+### Careers Management
+- Add vacancy advertisements.
+- Upload vacancy posters.
+- Edit vacancy information.
+- Set vacancy closing dates.
+- Remove expired vacancies.
+- Manage pagination automatically.
+
+### Enquiry Management
+- View contact enquiries.
+- Read enquiry details.
+- Mark enquiries as read.
+- Delete enquiries.
+- Export enquiries.
+
+### Company Profile Management
+- Upload a new company profile PDF.
+- Replace the existing document.
+- Preview the document.
+
+### Website Content Management
+Where practical, allow administrators to update text appearing on the website.
+
+The admin dashboard must have:
+
+- Secure login.
+- Password hashing.
+- Authentication.
+- Role-based access.
+- Protected administrative routes.
+- Session management.
+- Logout functionality.
+
+Do not create a publicly accessible admin dashboard.
+
+---
+
+# 7. NAVIGATION AND INTERACTIVE FUNCTIONALITY
+
+Every navigation element must work.
+
+Main navigation:
+
+- Home.
+- About.
+- Management.
+- Services.
+- Careers.
+- Our Work.
+- Our Gallery.
+- Contact Us.
+
+Implement:
+
+- Working navigation links.
+- Mobile navigation menu.
+- Dropdown functionality where present.
+- Active page indicators.
+- Smooth scrolling where appropriate.
+- Functional call-to-action buttons.
+- Working social media links.
+- Clickable telephone numbers.
+- Clickable email addresses.
+- Correct internal navigation.
+
+Ensure that all links work correctly when users refresh individual pages.
+
+Implement proper routing and not-found handling.
+
+---
+
+# 8. RESPONSIVE DESIGN
+
+The website must work properly across:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android phones.
+- iPhones.
+
+Pay particular attention to:
+
+- Navigation menus.
+- Hero images.
+- Text alignment.
+- Management profiles.
+- Project cards.
+- Gallery layouts.
+- Embedded company profile.
+- Video gallery.
+- Contact forms.
+- Footer.
+
+No horizontal overflow.
+
+No overlapping text.
+
+No distorted images.
+
+No broken layouts.
+
+The mobile version must preserve the original website's design identity.
+
+---
+
+# 9. WEBSITE CONTENT AND ASSET RECOVERY
+
+This is a critical part of the project.
+
+Attempt to recover all publicly accessible assets from the original website.
+
+These include:
+
+- Company logo.
+- Website photographs.
+- Management photographs.
+- Project photographs.
+- Gallery photographs.
+- Vacancy advertisements.
+- Company profile document.
+- Embedded videos.
+- Icons.
+- Fonts.
+- Other relevant media assets.
+
+Inspect accessible page HTML and asset references to identify original media files.
+
+Where assets can legally and technically be retrieved, download them and organise them in the new project.
+
+Use descriptive filenames.
+
+Maintain an organised assets directory.
+
+Example:
+
+public/assets/logo/
+public/assets/hero/
+public/assets/about/
+public/assets/management/
+public/assets/services/
+public/assets/projects/
+public/assets/gallery/
+public/assets/careers/
+public/assets/videos/
+
+Do not use broken image links.
+
+Do not hotlink images from the original website as the permanent solution.
+
+Store recovered assets locally or in authorised cloud storage.
+
+IMPORTANT:
+
+If an asset, video, embedded document or piece of content cannot be accessed, create an asset recovery checklist identifying exactly what is missing.
+
+Do not silently substitute unrelated content.
+
+---
+
+# 10. SEO AND WEBSITE PERFORMANCE
+
+Preserve the original website's URL structure wherever possible.
+
+Implement:
+
+- SEO-friendly page titles.
+- Meta descriptions.
+- Open Graph metadata.
+- Appropriate heading hierarchy.
+- Image alt text.
+- XML sitemap.
+- Robots.txt.
+- Canonical URLs.
+- Structured business information.
+- Optimised images.
+- Lazy loading.
+- Browser caching.
+
+The website should load quickly and perform reliably.
+
+---
+
+# 11. SECURITY
+
+Implement proper security practices.
+
+Include:
+
+- Secure authentication.
+- Password hashing.
+- Input sanitisation.
+- Backend validation.
+- Rate limiting.
+- Spam protection.
+- Secure environment variables.
+- Protection against SQL injection.
+- Protection against cross-site scripting.
+- Secure file upload validation.
+- Appropriate access controls.
+
+Never expose administrator credentials.
+
+Never hardcode production secrets.
+
+---
+
+# 12. TESTING AND QUALITY ASSURANCE
+
+Do not consider the project complete simply because the website compiles.
+
+Test every page and every interactive feature.
+
+Create a comprehensive testing checklist.
+
+Test:
+
+1. Homepage loads successfully.
+2. About page loads successfully.
+3. Management page loads successfully.
+4. Services page loads successfully.
+5. Careers page loads successfully.
+6. Vacancy pagination works.
+7. Our Work page loads successfully.
+8. Project information displays correctly.
+9. Gallery images load correctly.
+10. Image lightbox works.
+11. Gallery pagination works.
+12. Videos play correctly.
+13. Company profile viewer works.
+14. Contact form submits successfully.
+15. Contact enquiries are stored.
+16. Contact enquiries trigger email notifications.
+17. Admin login works.
+18. Admin authentication works.
+19. Project management works.
+20. Gallery management works.
+21. Vacancy management works.
+22. Mobile navigation works.
+23. All internal links work.
+24. All external links work.
+25. No broken images.
+26. No JavaScript console errors.
+27. No failing API requests.
+28. No database connection errors.
+
+Test all pages on desktop and mobile screen sizes.
+
+Fix errors before declaring the project complete.
+
+---
+
+# 13. DEVELOPMENT INSTRUCTIONS
+
+Work systematically.
+
+PHASE 1:
+Inspect the original website and document every page, feature and asset.
+
+PHASE 2:
+Create the complete project structure and establish the frontend, backend and database.
+
+PHASE 3:
+Reconstruct the global layout, header, navigation and footer.
+
+PHASE 4:
+Rebuild all eight website pages.
+
+PHASE 5:
+Recover and integrate original photographs, videos and company documents.
+
+PHASE 6:
+Implement all interactive features.
+
+PHASE 7:
+Build the backend and database.
+
+PHASE 8:
+Build the administration dashboard.
+
+PHASE 9:
+Implement security, SEO and performance optimisation.
+
+PHASE 10:
+Conduct comprehensive functionality and visual testing.
+
+PHASE 11:
+Compare the reconstructed website against the original website page by page.
+
+PHASE 12:
+Fix all visual differences, missing content, broken functionality and errors.
+
+Do not stop after creating the homepage.
+
+Do not leave placeholder pages.
+
+Do not create buttons that do nothing.
+
+Do not use fake functionality.
+
+Do not mark incomplete features as completed.
+
+---
+
+# 14. FINAL DELIVERABLES
+
+At the end of the project, provide:
+
+1. Complete frontend source code.
+2. Complete backend source code.
+3. Database schema.
+4. Database migration files.
+5. Admin dashboard.
+6. All recovered website assets.
+7. Working contact form.
+8. Working gallery.
+9. Working video integrations.
+10. Working company profile viewer.
+11. Working vacancy management.
+12. Working project management.
+13. Environment variable documentation.
+14. Installation instructions.
+15. Deployment instructions.
+16. API documentation.
+17. Testing report.
+18. List of any unrecovered original assets or functionality.
+
+The final website must be fully functional and ready for deployment.
+
+---
+
+# 15. MOST IMPORTANT FINAL REQUIREMENT
+
+I want the reconstructed TauTlou website to be as close to the original website as technically possible.
+
+The original website is the source of truth.
+
+Do not redesign it.
+
+Do not simplify it.
+
+Do not remove pages.
+
+Do not change the company branding.
+
+Do not replace the original content with generic construction company text.
+
+Do not invent information.
+
+Preserve the original layout, images, content, navigation and user experience.
+
+Where the original functionality cannot be recovered directly, recreate the same functionality using modern, reliable technology.
+
+Before finishing, perform a page-by-page visual comparison and functionality audit.
+
+I expect a complete, professional reconstruction with clean, maintainable source code and no unfinished sections.
+
+START BY INSPECTING THE ORIGINAL WEBSITE. DO NOT BEGIN CODING UNTIL THE INSPECTION AND RECONSTRUCTION PLAN ARE COMPLETE.

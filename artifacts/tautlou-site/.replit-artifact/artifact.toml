@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "TauTlou Group Website"
+description = "A faithful reconstruction of the TauTlou Group corporate website, with the original public pages, responsive navigation, managed projects and vacancies, company gallery, and contact enquiries."
+version = "1.0.0"
+id = "artifacts/tautlou-site"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19391
+
+[services.development]
+run = "pnpm --filter @workspace/tautlou-site run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tautlou-site", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/tautlou-site/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19391"
+BASE_PATH = "/"
